@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AbiDEV portfolio - web development and video editing by Abinet.">
+  <title>AbiDEV | Web Developer & Video Editor</title>
+  <style>
+    :root { --gold:#d5a640; --bg:#080808; --panel:#141414; --muted:#aaa; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:#f5f5f5; font-family:Arial,sans-serif; line-height:1.7; }
+    a { color:inherit; }
+    .hidden { display:none !important; }
+    header { position:sticky; top:0; z-index:10; background:#111; border-bottom:1px solid #292929; }
+    .navbar { max-width:1100px; margin:auto; padding:16px 22px; display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .logo { color:#fff; text-decoration:none; font-size:26px; font-weight:800; }
+    .logo span, h1 span, h2 span { color:var(--gold); }
+    .nav-links { display:flex; flex-wrap:wrap; gap:20px; list-style:none; align-items:center; }
+    .nav-links a { color:#ddd; text-decoration:none; }
+    .nav-links a:hover { color:var(--gold); }
+    .btn { display:inline-block; padding:12px 22px; border:0; border-radius:6px; background:var(--gold); color:#111; font-weight:700; text-decoration:none; cursor:pointer; }
+    .btn:hover { background:#fff; }
+    .btn-outline { color:var(--gold); background:transparent; border:1px solid var(--gold); }
+    .hero { min-height:76vh; padding:80px 22px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; background:radial-gradient(circle at top,#241b08,#080808 65%); }
+    .eyebrow { color:var(--gold); letter-spacing:3px; font-size:13px; }
+    .hero h1 { font-size:clamp(42px,8vw,76px); margin:15px 0; line-height:1.15; }
+    .hero h2 { font-size:clamp(20px,3vw,28px); font-weight:500; }
+    .intro { max-width:650px; color:var(--muted); margin:20px 0 28px; }
+    .section { padding:75px 22px; border-top:1px solid #222; text-align:center; }
+    .section h2 { font-size:34px; margin-bottom:15px; }
+    .section-intro { max-width:700px; margin:0 auto; color:var(--muted); }
+    .cards { max-width:1050px; margin:35px auto 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
+    .card { padding:28px 22px; text-align:left; background:var(--panel); border:1px solid #292929; border-radius:10px; }
+    .card h3 { color:var(--gold); margin-bottom:10px; }
+    .card p { color:var(--muted); }
+    .tag { display:inline-block; color:var(--gold); margin-top:12px; font-size:13px; }
+    .contact-cards { max-width:900px; margin:35px auto 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .contact-card { min-width:0; min-height:135px; padding:24px 15px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:7px; background:var(--panel); border:1px solid #333; border-radius:12px; text-decoration:none; transition:.2s; overflow-wrap:anywhere; }
+    .contact-card:hover { transform:translateY(-4px); border-color:var(--gold); }
+    .contact-card h3 { color:var(--gold); }
+    .contact-card.whatsapp h3 { color:#25d366; }
+    .contact-card span { color:#ddd; font-size:14px; }
+    footer { padding:28px 20px; background:#111; border-top:1px solid #292929; color:#888; text-align:center; }
+    /* Demo sign-in gate. This is not secure authentication. */
+    #loginGate { position:fixed; inset:0; z-index:100; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; background:radial-gradient(circle at top,#241b08,#080808 65%); }
+    .login-box { width:100%; max-width:410px; padding:32px 26px; background:#141414; border:1px solid #3a3322; border-radius:14px; box-shadow:0 15px 50px #0009; }
+    .login-box .logo { display:block; text-align:center; margin-bottom:12px; }
+    .login-box h1 { text-align:center; font-size:28px; margin-bottom:5px; }
+    .login-box .sub { text-align:center; color:var(--muted); font-size:14px; margin-bottom:24px; }
+    .field { margin-bottom:16px; text-align:left; }
+    .field label { display:block; margin-bottom:6px; color:#ddd; font-size:14px; }
+    .field input { width:100%; padding:12px; border:1px solid #444; border-radius:6px; color:#fff; background:#080808; font-size:16px; }
+    .field input:focus { outline:1px solid var(--gold); border-color:var(--gold); }
+    .login-box .btn { width:100%; margin-top:5px; }
+    .login-note { margin-top:15px; color:#999; font-size:12px; text-align:center; }
+    #loginMessage { min-height:22px; margin-top:12px; text-align:center; color:#ffb0a8; font-size:13px; }
+    .logout { padding:7px 12px; font-size:13px; }
+    @media(max-width:760px) {
+      .navbar { flex-direction:column; }
+      .nav-links { justify-content:center; gap:12px; }
+      .contact-cards { grid-template-columns:1fr; max-width:430px; }
+      .section { padding:58px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Demo sign-in gate: do not enter a real password. See note below. -->
+  <section id="loginGate" aria-label="AbiDEV demo sign in">
+    <div class="login-box">
+      <a class="logo" href="#">Abi<span>DEV</span></a>
+      <h1>Welcome</h1>
+      <p class="sub">Enter the demo details to view the portfolio.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email" placeholder="name@example.com" autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label for="demoPass">Demo passcode</label>
+          <input id="demoPass" type="password" placeholder="Enter any 6 characters" autocomplete="off" minlength="6" required>
+        </div>
+        <button class="btn" type="submit">Enter Portfolio</button>
+        <p id="loginMessage" role="status"></p>
+      </form>
+      <p class="login-note">Demo-only gate: this page does not create accounts or securely protect information. Do not enter a real password.</p>
+    </div>
+  </section>
+
+  <div id="portfolio" class="hidden">
+    <header>
+      <nav class="navbar">
+        <a class="logo" href="#home">Abi<span>DEV</span></a>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><button class="btn btn-outline logout" id="logoutBtn" type="button">Log out</button></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <p class="eyebrow">WELCOME TO MY PORTFOLIO</p>
+        <h1>I'm <span>Abinet</span></h1>
+        <h2>Web Developer &amp; Video Editor</h2>
+        <p class="intro">I create modern websites and engaging video content. I turn creative ideas into useful digital experiences.</p>
+        <a class="btn" href="#projects">Explore My Work</a>
+      </section>
+
+      <section id="about" class="section">
+        <h2>About <span>Me</span></h2>
+        <p class="section-intro">My name is Abinet. I am a beginner web developer and video editor who enjoys creating digital projects. I am learning HTML, CSS and JavaScript, and building my creative skills through practice projects.</p>
+      </section>
+
+      <section id="skills" class="section">
+        <h2>My <span>Skills</span></h2>
+        <div class="cards">
+          <article class="card"><h3>Web Development</h3><p>Building responsive pages with HTML, CSS and JavaScript.</p></article>
+          <article class="card"><h3>Video Editing</h3><p>Editing short-form social videos and promotional content.</p></article>
+          <article class="card"><h3>Creative Design</h3><p>Creating practice posters, thumbnails and digital content.</p></article>
+        </div>
+      </section>
+
+      <section id="projects" class="section">
+        <h2>My <span>Projects</span></h2>
+        <p class="section-intro">A few examples of the work I am developing. Replace these descriptions with your finished projects and real samples.</p>
+        <div class="cards">
+          <article class="card"><h3>Website Design</h3><p>A practice website built with HTML and CSS.</p><span class="tag">Web Development</span></article>
+          <article class="card"><h3>Promotional Video</h3><p>A sample promotional video edited for social media.</p><span class="tag">Video Editing</span></article>
+          <article class="card"><h3>Creative Poster</h3><p>A sample graphic design project.</p><span class="tag">Creative Design</span></article>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <h2>Let's <span>Connect</span></h2>
+        <p class="section-intro">Have a project or collaboration idea? Choose a contact method below.</p>
+        <div class="contact-cards">
+          <a class="contact-card phone" href="tel:+251998520701">
+            <h3>My Phone</h3><span>Call Abinet</span>
+          </a>
+          <a class="contact-card whatsapp" href="https://wa.me/251998520701" target="_blank" rel="noopener noreferrer">
+            <h3>WhatsApp</h3><span>Send a message</span>
+          </a>
+          <a class="contact-card email" href="mailto:abinetadisu843@gmail.com">
+            <h3>Email</h3><span>Send an email</span>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer><p>© <span id="year"></span> AbiDEV. All rights reserved.</p></footer>
+  </div>
+
+  <script>
+    const loginGate = document.getElementById('loginGate');
+    const portfolio = document.getElementById('portfolio');
+    const loginForm = document.getElementById('loginForm');
+    const loginMessage = document.getElementById('loginMessage');
+
+    function showPortfolio() {
+      loginGate.classList.add('hidden');
+      portfolio.classList.remove('hidden');
+      document.getElementById('year').textContent = new Date().getFullYear();
+    }
+
+    loginForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const passcode = document.getElementById('demoPass').value;
+      if (!email || !email.includes('@') || passcode.length < 6) {
+        loginMessage.textContent = 'Enter a valid email and a demo passcode of at least 6 characters.';
+        return;
+      }
+      // No password is saved or sent anywhere. This is only a visual demo gate.
+      showPortfolio();
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', function () {
+      portfolio.classList.add('hidden');
+      loginGate.classList.remove('hidden');
+      loginForm.reset();
+      loginMessage.textContent = '';
+      window.scrollTo(0, 0);
+    });
+  </script>
+</body>
+</html>
