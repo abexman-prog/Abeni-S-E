@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AbiDEV - Web Developer and Video Editor">
+  <title>AbiDEV | Creative Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a href="#home" class="logo">Abi<span>DEV</span></a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <p class="small-title">WELCOME TO MY PORTFOLIO</p>
+      <h1>I'm <span>Abinet</span></h1>
+      <h2>Web Developer & Video Editor</h2>
+      <p class="intro">
+        I create modern websites and engaging video content.
+        I turn creative ideas into digital experiences.
+      </p>
+      <a href="#projects" class="btn">Explore My Work</a>
+    </section>
+
+    <section id="about" class="section">
+      <h2>About <span>Me</span></h2>
+      <p>
+        My name is Abinet. I am a beginner web developer
+        and video editor who enjoys creating digital projects.
+        I am learning HTML, CSS, JavaScript and video editing.
+        My goal is to improve my skills and deliver quality work.
+      </p>
+    </section>
+
+    <section id="skills" class="section">
+      <h2>My <span>Skills</span></h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Web Development</h3>
+          <p>HTML, CSS and JavaScript</p>
+        </article>
+        <article class="card">
+          <h3>Video Editing</h3>
+          <p>Social media videos and promotional content</p>
+        </article>
+        <article class="card">
+          <h3>Creative Design</h3>
+          <p>Posters, thumbnails and digital content</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>My <span>Projects</span></h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Website Design</h3>
+          <p>A practice website created with HTML and CSS.</p>
+          <span class="project-tag">Web Development</span>
+        </article>
+        <article class="card">
+          <h3>Promotional Video</h3>
+          <p>A sample promotional video edited for social media.</p>
+          <span class="project-tag">Video Editing</span>
+        </article>
+        <article class="card">
+          <h3>Creative Poster</h3>
+          <p>A sample graphic design project.</p>
+          <span class="project-tag">Design</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <h2>Let's <span>Connect</span></h2>
+      <p>Have a project or collaboration idea? Contact me.</p>
+
+      <div class="contact-cards">
+
+        <a href="tel:+251998520701" class="contact-cards">
+            <h3>My Phone</h3>
+            
+        </a>
+
+        <a href="https://wa.me/251998520701"
+           target="_blank" class="contact-card">
+           <h3>WhatsApp</h3>
+           
+        </a>
+      
+      <a  href="mail:abinetadisu843@gmail.com"
+         class="contact-card email-card">
+         <h>Email</h3>
+         
+        </a>
+        
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> AbiDEV. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+<style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #080808;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  background: #111;
+  border-bottom: 1px solid #252525;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+}
+
+.logo span,
+h1 span,
+h2 span {
+  color: #d5a640;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: #ddd;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #d5a640;
+}
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.small-title {
+  color: #d5a640;
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+.hero h1 {
+  font-size: clamp(45px, 8vw, 75px);
+  margin: 15px 0;
+}
+
+.hero h2 {
+  font-size: 25px;
+}
+
+.intro {
+  color: #aaa;
+  max-width: 550px;
+  margin: 20px 0 30px;
+}
+
+.btn {
+  display: inline-block;
+  background: #d5a640;
+  color: #080808;
+  text-decoration: none;
+  padding: 12px 25px;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #fff;
+  transform: translateY(-3px);
+}
+
+.section {
+  padding: 85px 8%;
+  text-align: center;
+  border-top: 1px solid #222;
+}
+
+.section h2 {
+  font-size: 35px;
+  margin-bottom: 25px;
+}
+
+.section > p {
+  max-width: 750px;
+  margin: auto;
+  color: #aaa;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.card {
+  background: #141414;
+  border: 1px solid #292929;
+  border-radius: 5px;
+  padding: 30px 20px;
+  text-align: left;
+  transition: 0.3s;
+}
+
+.card:hover {
+  border-color: #d5a640;
+  transform: translateY(-5px);
+}
+
+.card h3 {
+  color: #d5a640;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #aaa;
+}
+
+.project-tag {
+  display: inline-block;
+  color: #d5a640;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+.contact .btn {
+  margin-top: 25px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #111;
+  color: #888;
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .nav-links {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .hero h2 {
+    font-size: 20px;
+  }
+
+  .section {
+    padding: 60px 6%;
+  }
+}
+
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  flex-direction: column;
+  border: 1px solid #333;
+  max-width: 750px;
+  border-radius: 12px;
+  
+}
+.contact-cards h3{
+    color: rgb(109, 100, 15);
+    margin-bottom: 10px;
+}
+
+.contact-cards:hover{
+    border-color: rgb(109, 100, 15);
+    transform: translateY(-5px);
+}
+
+.contact-card {
+  display: flex;
+  padding: 25px;
+  background: #141414;
+  border: 1px solid #333;
+  border-radius: 12px;
+  text-align: center;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.contact-card:hover {
+  border-color: #2fc543;
+  transform: translateY(-5px);
+}
+
+.contact-card h3 {
+  color: #0f9e3a;
+  margin-bottom: 10px;
+}
+
+
+.email-card{
+    color: #f5f5f5;
+   grid-column: 1 / -1;
+  max-width: 300px;
+  width: 100%;
+  justify-self: center; 
+}
+@media (max-width: 550px) {
+    .contact-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .email-card {
+        grid-column: auto;
+    }
+}
+.ab{
+    color: bisque;
+} 
+
+
+</style>
+
+<script>
+
+const year = document.getElementById("year");
+
+year.textContent = new Date().getFullYear();
+
+console.log("Welcome to AbiDEV Portfolio!");
+
+</script>
